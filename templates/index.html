@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Image Validator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-logo">🖼️ Image Validator</div>
+
+    <div class="filters">
+      <select id="categoryFilter">
+        <option value="all">Category: All</option>
+      </select>
+
+      <select id="brandFilter">
+        <option value="all">Brand: All</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="all">Status: All</option>
+        <option value="pending">Pending</option>
+        <option value="true">True</option>
+        <option value="false">False</option>
+      </select>
+      <input type="number" id="startFromInput" placeholder="Start from #" min="1" />
+    </div>
+
+    <div class="counts" id="countsBox">Loading...</div>
+  </header>
+
+  <main class="viewer">
+    <button class="nav-arrow left" id="prevBtn" title="Previous (←)">&#10094;</button>
+
+    <div class="image-stage">
+      <div class="image-wrap main-wrap">
+        <img id="mainImage" src="" alt="2d icon" />
+        <div class="img-loading" id="imgLoading">Loading image...</div>
+        <span class="img-label">2D Icon</span>
+      </div>
+
+      <div class="meta-row">
+        <span class="tag" id="brandTag">Brand: -</span>
+        <span class="tag" id="categoryTag">Category: -</span>
+        <span class="tag position" id="positionTag">0 / 0</span>
+      </div>
+
+      <div class="validate-row">
+        <button class="val-btn false-btn" id="falseBtn">✕ False</button>
+        <div class="current-status" id="currentStatus">Not reviewed yet</div>
+        <button class="val-btn true-btn" id="trueBtn">✓ True</button>
+      </div>
+    </div>
+
+    <button class="nav-arrow right" id="nextBtn" title="Next (→)">&#10095;</button>
+  </main>
+
+  <footer class="hint">
+    Keyboard shortcuts: <b>←</b> / <b>→</b> to move, <b>T</b> = True, <b>F</b> = False
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
