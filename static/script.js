@@ -12,7 +12,7 @@ const brandTag = document.getElementById("brandTag");
 const categoryTag = document.getElementById("categoryTag");
 const positionTag = document.getElementById("positionTag");
 const currentStatus = document.getElementById("currentStatus");
-
+const idTag = document.getElementById("idTag");
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
 const trueBtn = document.getElementById("trueBtn");
@@ -58,6 +58,7 @@ function renderCurrent() {
     brandTag.textContent = "Brand: -";
     categoryTag.textContent = "Category: -";
     positionTag.textContent = "0 / 0";
+    idTag.textContent = "ID: -"; 
     currentStatus.textContent = "No images match this filter";
     trueBtn.classList.remove("active-true");
     falseBtn.classList.remove("active-false");
@@ -83,6 +84,7 @@ function renderCurrent() {
   brandTag.textContent = "Brand: " + item.brand;
   categoryTag.textContent = "Category: " + item.category;
   positionTag.textContent = `${currentIndex + 1} / ${allImages.length}`;
+ idTag.textContent = "ID: " + item.csv_id;
 
   trueBtn.classList.toggle("active-true", item.validation === "true");
   falseBtn.classList.toggle("active-false", item.validation === "false");

@@ -30,7 +30,7 @@ IMAGE_URL_COL = "image_url"          # <-- main image link wala column
 CATEGORY_COL = "category"            # <-- category wala column
 STORE_ID_COL = "store_id"            # <-- store/brand id wala column
 VALIDATION_COL = "image_validation"  # <-- yeh naya column banega (True/False)
-
+ID_COL = "id"
 TWO_D_ICON_COL = "two_d_icon"
 TWO_D_ICON_BASE_URL = "https://zory-temporary-uploads-backup.s3.ap-south-1.amazonaws.com"
 
@@ -80,7 +80,12 @@ def load_csv():
 
     # brand column compute karna (store_id se)
     if STORE_ID_COL in df.columns:
-        df["_brand"] = df[STORE_ID_COL].map(STORE_BRAND_MAP).fillna(df[STORE_ID_COL].astype(str))
+        def _map_brand(x):
+            try:
+                return STORE_BRAND_MAP.get(int(float(x)), str(x))
+            except (ValueError, TypeError):
+                return "unknown"
+        df["_brand"] = df[STORE_ID_COL].apply(_map_brand)
     else:
         df["_brand"] = "unknown"
 
@@ -139,14 +144,16 @@ def api_images():
     elif status == "pending":
         filtered = filtered[~val_lower.isin(["true", "false"])]
 
-    out = filtered[[IMAGE_URL_COL, CATEGORY_COL, "_brand", "_icon_url", VALIDATION_COL]].copy()
+    out = filtered[[ID_COL, IMAGE_URL_COL, CATEGORY_COL, "_brand", "_icon_url", VALIDATION_COL]].copy()
     out = out.rename(columns={
+        ID_COL: "csv_id",
         IMAGE_URL_COL: "image_url",
         CATEGORY_COL: "category",
         "_brand": "brand",
         "_icon_url": "icon_url",
         VALIDATION_COL: "validation",
     })
+    out = out.fillna("")
     out["validation"] = out["validation"].fillna("").astype(str)
     out["id"] = out.index
 
